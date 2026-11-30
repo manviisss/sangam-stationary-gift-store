@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Sangam Stationary and Gift Store</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="store-name">Sangam Stationary and Gift Store</a>
+            <button type="button" id="menu-button" class="menu-button">Menu</button>
+            <nav id="nav-links" class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="products.html">Products</a>
+                <a href="contact.html" class="current">Contact</a>
+                <button type="button" id="mode-button" class="mode-button">Dark mode</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-banner">
+            <div class="container">
+                <h1>Contact Us</h1>
+                <p>Visit the shop, call us or send an inquiry on WhatsApp.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="two-columns">
+                    <!-- Shop details -->
+                    <div>
+                        <h2>Visit or Call Us</h2>
+                        <div class="details-box">
+                            <p class="price">Address</p>
+                            <p>Sangam Stationary Store, Izzatnagar, Bareilly, Uttar Pradesh</p>
+                            <p class="price">Phone and WhatsApp</p>
+                            <p>9762326176</p>
+                            <p class="price">Opening Hours</p>
+                            <p>Open all 7 days, 9:00 am to 9:00 pm</p>
+                            <div class="button-row">
+                                <a href="tel:9762326176" class="button">Call Us</a>
+                                <a href="https://share.google/bnlOO8m76aVvvYLo7" class="button">Google Maps</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact form -->
+                    <div>
+                        <h2>Send Us an Inquiry</h2>
+                        <form id="contact-form" class="contact-form" action="https://wa.me/919762326176">
+                            <label for="visitor-name">Your name</label>
+                            <input type="text" id="visitor-name" class="text-field" required minlength="2" maxlength="40">
+
+                            <p class="label-text">What is your inquiry about?</p>
+                            <div class="radio-row">
+                                <input type="radio" id="topic-product" name="topic" value="Product inquiry" class="topic-radio">
+                                <label for="topic-product">Product</label>
+                                <input type="radio" id="topic-order" name="topic" value="Order" class="topic-radio">
+                                <label for="topic-order">Order</label>
+                                <input type="radio" id="topic-gift" name="topic" value="Gift packing" class="topic-radio">
+                                <label for="topic-gift">Gift packing</label>
+                            </div>
+
+                            <label for="visitor-message">Your message</label>
+                            <input type="text" id="visitor-message" class="text-field" required minlength="5" maxlength="200">
+
+                            <div class="check-row">
+                                <input type="checkbox" id="call-back" class="check-box">
+                                <label for="call-back">Please call me back</label>
+                            </div>
+
+                            <!-- JavaScript fills this box with the full message before the form is sent -->
+                            <input type="text" id="contact-text" name="text" class="hidden">
+                            <button type="submit" id="send-inquiry" class="button">Send Inquiry on WhatsApp</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-strip">
+            <div class="container">
+                <h2>Prefer to Talk?</h2>
+                <p>Call us or message us on WhatsApp any day from 9:00 am to 9:00 pm.</p>
+                <div class="button-row">
+                    <a href="tel:9762326176" class="button">Call Us</a>
+                    <a href="https://wa.me/919762326176" class="button button-outline">Message on WhatsApp</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <a href="https://wa.me/919762326176" class="whatsapp-button">WhatsApp Us</a>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Visit Us</h3>
+                    <p>Sangam Stationary Store, Izzatnagar, Bareilly, Uttar Pradesh</p>
+                    <a href="https://share.google/bnlOO8m76aVvvYLo7">View on Google Maps</a>
+                </div>
+                <div>
+                    <h3>Call Us</h3>
+                    <p><a href="tel:9762326176">9762326176</a></p>
+                    <a href="https://wa.me/919762326176">Chat on WhatsApp</a>
+                </div>
+                <div>
+                    <h3>Opening Hours</h3>
+                    <p>Open all 7 days</p>
+                    <p>9:00 am to 9:00 pm</p>
+                </div>
+            </div>
+            <p class="copyright">Sangam Stationary and Gift Store, Bareilly</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

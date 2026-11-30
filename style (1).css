@@ -1,0 +1,650 @@
+/*
+    style.css for Sangam Stationary and Gift Store
+
+    COLOUR PALETTE
+    Main colour     : deep blue    #1F3A5F
+    Accent colour   : warm orange  #F28C28
+    Background      : soft cream   #FFF8EE
+    Text            : dark grey    #222222
+    Card background : white        #FFFFFF (border #EADFCB, hover #FFF1DC, shadow #D9CDB8)
+    WhatsApp green  : #0A7C43
+    Remove red      : #B3261E
+    Dark mode       : page #121826, cards #1E2A44, text #F1F1F1
+*/
+
+/* ---------- Basic setup ---------- */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: #FFF8EE;
+    color: #222222;
+}
+
+::selection {
+    background-color: #F28C28;
+    color: #1F3A5F;
+}
+
+h1, h2, h3 {
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    color: #1F3A5F;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+h2 {
+    font-size: 24px;
+    display: inline-block;
+    border-bottom: 3px solid #F28C28;
+    padding-bottom: 6px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 24px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+/* ---------- Page layout ---------- */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.section {
+    padding: 40px 0;
+}
+
+.textbox {
+    max-width: 450px;
+}
+
+/* ---------- Navigation bar ---------- */
+.navbar {
+    background-color: #1F3A5F;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.navbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.store-name {
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.menu-button {
+    background-color: #F28C28;
+    color: #1F3A5F;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+/* On small screens the links are hidden until the menu button is pressed */
+.nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+}
+
+.nav-links.open {
+    display: flex;
+}
+
+.nav-links a {
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 12px 0;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #F28C28;
+}
+
+.nav-links a.current {
+    color: #F28C28;
+    font-weight: bold;
+}
+
+.mode-button {
+    background-color: transparent;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: bold;
+    border: 2px solid #FFFFFF;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-top: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.mode-button:hover {
+    background-color: #FFFFFF;
+    color: #1F3A5F;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+    display: inline-block;
+    background-color: #F28C28;
+    color: #1F3A5F;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 14px 28px;
+    border: 2px solid #F28C28;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.button:hover {
+    background-color: #1F3A5F;
+    color: #FFFFFF;
+}
+
+.button-outline {
+    background-color: transparent;
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+}
+
+.button-outline:hover {
+    background-color: #FFFFFF;
+    color: #1F3A5F;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.center-row {
+    text-align: center;
+    margin-top: 28px;
+}
+
+/* ---------- Hero, banners and call to action strip ---------- */
+.hero, .page-banner {
+    background-color: #1F3A5F;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 40px 0;
+}
+
+.hero {
+    padding: 64px 0;
+}
+
+.hero h1, .page-banner h1 {
+    color: #FFFFFF;
+}
+
+.hero p, .page-banner p {
+    max-width: 450px;
+    margin: 0 auto 24px auto;
+}
+
+.page-banner p {
+    margin-bottom: 0;
+}
+
+.cta-strip {
+    background-color: #1F3A5F;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 40px 0;
+}
+
+.cta-strip h2 {
+    color: #FFFFFF;
+}
+
+/* ---------- Boxes and cards ---------- */
+.card, .product-card, .slider, .order-box, .hours-box, .highlight, .details-box, .contact-form {
+    background-color: #FFFFFF;
+    border: 1px solid #EADFCB;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px #D9CDB8;
+}
+
+.card, .product-card {
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.card:hover, .product-card:hover {
+    background-color: #FFF1DC;
+    border-color: #F28C28;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.highlight {
+    text-align: center;
+}
+
+.big-number {
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    font-size: 40px;
+    font-weight: bold;
+    color: #1F3A5F;
+    margin-bottom: 4px;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1F3A5F;
+}
+
+.note {
+    font-style: italic;
+}
+
+.add-button {
+    font-size: 16px;
+    padding: 12px 20px;
+    margin-top: 4px;
+}
+
+/* ---------- Slider ---------- */
+.slide {
+    display: none;
+    min-height: 160px;
+}
+
+.slide.active {
+    display: block;
+}
+
+.slider-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+}
+
+/* ---------- About page ---------- */
+.story-first::first-letter {
+    font-size: 40px;
+    font-weight: bold;
+    color: #1F3A5F;
+}
+
+.story-first::first-line {
+    font-weight: bold;
+}
+
+.about-list {
+    padding-left: 24px;
+    margin-bottom: 24px;
+}
+
+.about-list li {
+    margin-bottom: 6px;
+}
+
+.about-list ul {
+    margin-top: 6px;
+    padding-left: 24px;
+}
+
+/* ---------- Products page ---------- */
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.filter-button {
+    background-color: #FFFFFF;
+    color: #1F3A5F;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px 18px;
+    border: 2px solid #1F3A5F;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.filter-button:hover, .filter-button.active {
+    background-color: #1F3A5F;
+    color: #FFFFFF;
+}
+
+.order-list {
+    list-style: none;
+    margin-bottom: 12px;
+}
+
+.order-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #EADFCB;
+}
+
+.remove-button {
+    background-color: transparent;
+    color: #B3261E;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 8px 14px;
+    border: 2px solid #B3261E;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.remove-button:hover {
+    background-color: #B3261E;
+    color: #FFFFFF;
+}
+
+.order-total {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1F3A5F;
+    margin-top: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+}
+
+th, td {
+    border: 1px solid #EADFCB;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #1F3A5F;
+    color: #FFFFFF;
+}
+
+tbody tr:nth-of-type(2n) {
+    background-color: #FFF1DC;
+}
+
+tfoot td {
+    font-style: italic;
+}
+
+/* ---------- Contact page ---------- */
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.contact-form label, .label-text {
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.text-field {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    background-color: #FFFFFF;
+    color: #222222;
+    padding: 12px;
+    border: 2px solid #1F3A5F;
+    border-radius: 8px;
+}
+
+.radio-row, .check-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.topic-radio, .check-box {
+    width: 22px;
+    height: 22px;
+}
+
+.details-box .button-row {
+    justify-content: flex-start;
+}
+
+/* ---------- Floating WhatsApp button ---------- */
+.whatsapp-button {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    z-index: 20;
+    background-color: #0A7C43;
+    color: #FFFFFF;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 14px 20px;
+    border-radius: 30px;
+    box-shadow: 0 2px 8px #D9CDB8;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.whatsapp-button:hover {
+    background-color: #F28C28;
+    color: #1F3A5F;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    background-color: #1F3A5F;
+    color: #FFFFFF;
+    padding: 40px 0 90px 0;
+}
+
+.footer h3 {
+    color: #FFFFFF;
+}
+
+.footer a {
+    display: inline-block;
+    color: #F28C28;
+    padding: 8px 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.copyright {
+    text-align: center;
+    margin-top: 24px;
+    margin-bottom: 0;
+}
+
+/* ---------- Used by JavaScript to hide things ---------- */
+.hidden {
+    display: none;
+}
+
+/* ---------- Bigger screens (mobile-first) ---------- */
+@media (min-width: 768px) {
+    .menu-button {
+        display: none;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: auto;
+    }
+
+    .nav-links a {
+        margin-left: 20px;
+        padding: 8px 0;
+    }
+
+    .mode-button {
+        margin-top: 0;
+        margin-left: 20px;
+    }
+
+    .hero {
+        padding: 90px 0;
+    }
+
+    .hero h1, .page-banner h1 {
+        font-size: 46px;
+    }
+
+    .two-columns {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1200px) {
+    .section {
+        padding: 56px 0;
+    }
+}
+
+/* ---------- Dark mode (added by JavaScript with the class darkmode) ---------- */
+body.darkmode {
+    background-color: #121826;
+    color: #F1F1F1;
+}
+
+body.darkmode h2, body.darkmode h3 {
+    color: #FFFFFF;
+}
+
+body.darkmode .card, body.darkmode .product-card, body.darkmode .slider, body.darkmode .order-box, body.darkmode .hours-box, body.darkmode .highlight, body.darkmode .details-box, body.darkmode .contact-form {
+    background-color: #1E2A44;
+    border-color: #33466B;
+    box-shadow: 0 2px 8px #0B1020;
+}
+
+body.darkmode .card:hover, body.darkmode .product-card:hover {
+    background-color: #2A3A5E;
+    border-color: #F28C28;
+}
+
+body.darkmode .price, body.darkmode .big-number, body.darkmode .order-total {
+    color: #F28C28;
+}
+
+body.darkmode .story-first::first-letter {
+    color: #F28C28;
+}
+
+body.darkmode .button:hover {
+    background-color: #FFFFFF;
+    color: #1F3A5F;
+}
+
+body.darkmode .filter-button {
+    background-color: #1E2A44;
+    color: #FFFFFF;
+    border-color: #F28C28;
+}
+
+body.darkmode .filter-button:hover, body.darkmode .filter-button.active {
+    background-color: #F28C28;
+    color: #1F3A5F;
+}
+
+body.darkmode .text-field {
+    background-color: #121826;
+    color: #F1F1F1;
+    border-color: #F28C28;
+}
+
+body.darkmode .order-list li {
+    border-bottom-color: #33466B;
+}
+
+body.darkmode .remove-button {
+    color: #FF8A80;
+    border-color: #FF8A80;
+}
+
+body.darkmode .remove-button:hover {
+    background-color: #FF8A80;
+    color: #121826;
+}
+
+body.darkmode table {
+    background-color: #1E2A44;
+}
+
+body.darkmode th, body.darkmode td {
+    border-color: #33466B;
+}
+
+body.darkmode th {
+    background-color: #0F1A2E;
+}
+
+body.darkmode tbody tr:nth-of-type(2n) {
+    background-color: #26365A;
+}

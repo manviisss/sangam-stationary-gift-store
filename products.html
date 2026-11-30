@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products and Prices | Sangam Stationary and Gift Store</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="store-name">Sangam Stationary and Gift Store</a>
+            <button type="button" id="menu-button" class="menu-button">Menu</button>
+            <nav id="nav-links" class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="products.html" class="current">Products</a>
+                <a href="contact.html">Contact</a>
+                <button type="button" id="mode-button" class="mode-button">Dark mode</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-banner">
+            <div class="container">
+                <h1>Our Products</h1>
+                <p>Pick your items, build your order list and send it to us on WhatsApp.</p>
+            </div>
+        </section>
+
+        <!-- Filter buttons and product cards -->
+        <section class="section">
+            <div class="container">
+                <h2>Choose Your Items</h2>
+                <div id="filter-buttons" class="filter-buttons">
+                    <button type="button" class="filter-button active" data-category="all">All</button>
+                    <button type="button" class="filter-button" data-category="notebooks">Notebooks</button>
+                    <button type="button" class="filter-button" data-category="colours">Colours and Art</button>
+                    <button type="button" class="filter-button" data-category="stationery">Stationery</button>
+                    <button type="button" class="filter-button" data-category="gifts">Gifts</button>
+                </div>
+
+                <div id="product-grid" class="cards">
+                    <div class="product-card" data-category="notebooks" data-min="80" data-max="150">
+                        <h3>Spiral notebooks</h3>
+                        <p>Notebooks for school and college.</p>
+                        <p class="price">Rs. 80 to Rs. 150</p>
+                        <button type="button" class="button add-button">Add to Order</button>
+                    </div>
+                    <div class="product-card" data-category="notebooks" data-min="45" data-max="100">
+                        <h3>Practical notebooks</h3>
+                        <p>Notebooks for practical and lab work.</p>
+                        <p class="price">Rs. 45 to Rs. 100</p>
+                        <button type="button" class="button add-button">Add to Order</button>
+                    </div>
+                    <div class="product-card" data-category="colours" data-min="20" data-max="500">
+                        <h3>Colours</h3>
+                        <p>Pastel, pencil, water, tube, acrylic, brush pens and poster colours.</p>
+                        <p class="price">Rs. 20 to Rs. 500</p>
+                        <button type="button" class="button add-button">Add to Order</button>
+                    </div>
+                    <div class="product-card" data-category="colours" data-min="10" data-max="100">
+                        <h3>Art and craft accessories</h3>
+                        <p>Glue, scissors, chart paper, glitter, sparkles and stickers.</p>
+                        <p class="price">Rs. 10 to Rs. 100</p>
+                        <button type="button" class="button add-button">Add to Order</button>
+                    </div>
+                    <div class="product-card" data-category="stationery" data-min="10" data-max="150">
+                        <h3>Pens and pencils</h3>
+                        <p>Pens and pencils in every price range.</p>
+                        <p class="price">Rs. 10 to Rs. 150</p>
+                        <button type="button" class="button add-button">Add to Order</button>
+                    </div>
+                    <div class="product-card" data-category="stationery" data-min="10" data-max="10">
+                        <h3>Erasers and sharpeners</h3>
+                        <p>Erasers and sharpeners for every pencil box.</p>
+                        <p class="price">Rs. 10</p>
+                        <button type="button" class="button add-button">Add to Order</button>
+                    </div>
+                    <div class="product-card" data-category="stationery" data-min="60" data-max="100">
+                        <h3>Geometry box</h3>
+                        <p>Geometry boxes for school maths.</p>
+                        <p class="price">Rs. 60 to Rs. 100</p>
+                        <button type="button" class="button add-button">Add to Order</button>
+                    </div>
+                    <div class="product-card" data-category="stationery" data-min="50" data-max="150">
+                        <h3>Files and folders</h3>
+                        <p>Files and folders to keep papers neat.</p>
+                        <p class="price">Rs. 50 to Rs. 150</p>
+                        <button type="button" class="button add-button">Add to Order</button>
+                    </div>
+                    <div class="product-card" data-category="gifts" data-min="100" data-max="1000">
+                        <h3>Gift items</h3>
+                        <p>Watches, soft toys, toys, mugs, paintings and more.</p>
+                        <p class="price">Rs. 100 to Rs. 1000</p>
+                        <button type="button" class="button add-button">Add to Order</button>
+                    </div>
+                    <div class="product-card" data-category="gifts" data-min="10" data-max="10">
+                        <h3>Gift packing service</h3>
+                        <p>We pack your gift with care.</p>
+                        <p class="price">Rs. 10</p>
+                        <button type="button" class="button add-button">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Order list -->
+        <section class="section">
+            <div class="container">
+                <h2>Your Order List</h2>
+                <div class="order-box">
+                    <p id="order-empty" class="note">Your order list is empty. Tap "Add to Order" on any item.</p>
+                    <ul id="order-list" class="order-list"></ul>
+                    <p id="order-total" class="order-total hidden"></p>
+                    <p class="note">Prices depend on the item you choose. We will confirm the final price on WhatsApp.</p>
+                    <form id="order-form" class="hidden" action="https://wa.me/919762326176">
+                        <!-- JavaScript fills this box with your order before the form is sent -->
+                        <input type="text" id="order-text" name="text" class="hidden">
+                        <button type="submit" class="button">Send Order on WhatsApp</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Price table -->
+        <section class="section">
+            <div class="container">
+                <h2>Price List</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Spiral notebooks</td>
+                            <td>Rs. 80 to Rs. 150</td>
+                        </tr>
+                        <tr>
+                            <td>Practical notebooks</td>
+                            <td>Rs. 45 to Rs. 100</td>
+                        </tr>
+                        <tr>
+                            <td>Colours (pastel, pencil, water, tube, acrylic, brush pens, poster)</td>
+                            <td>Rs. 20 to Rs. 500</td>
+                        </tr>
+                        <tr>
+                            <td>Art and craft accessories</td>
+                            <td>Rs. 10 to Rs. 100</td>
+                        </tr>
+                        <tr>
+                            <td>Pens and pencils</td>
+                            <td>Rs. 10 to Rs. 150</td>
+                        </tr>
+                        <tr>
+                            <td>Erasers and sharpeners</td>
+                            <td>Rs. 10</td>
+                        </tr>
+                        <tr>
+                            <td>Geometry box</td>
+                            <td>Rs. 60 to Rs. 100</td>
+                        </tr>
+                        <tr>
+                            <td>Files and folders</td>
+                            <td>Rs. 50 to Rs. 150</td>
+                        </tr>
+                        <tr>
+                            <td>Gift items (watches, soft toys, toys, mugs, paintings)</td>
+                            <td>Rs. 100 to Rs. 1000</td>
+                        </tr>
+                        <tr>
+                            <td>Gift packing service</td>
+                            <td>Rs. 10</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2">The price depends on the item you choose. Ask us in the shop or on WhatsApp for the exact price.</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <a href="https://wa.me/919762326176" class="whatsapp-button">WhatsApp Us</a>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Visit Us</h3>
+                    <p>Sangam Stationary Store, Izzatnagar, Bareilly, Uttar Pradesh</p>
+                    <a href="https://share.google/bnlOO8m76aVvvYLo7">View on Google Maps</a>
+                </div>
+                <div>
+                    <h3>Call Us</h3>
+                    <p><a href="tel:9762326176">9762326176</a></p>
+                    <a href="https://wa.me/919762326176">Chat on WhatsApp</a>
+                </div>
+                <div>
+                    <h3>Opening Hours</h3>
+                    <p>Open all 7 days</p>
+                    <p>9:00 am to 9:00 pm</p>
+                </div>
+            </div>
+            <p class="copyright">Sangam Stationary and Gift Store, Bareilly</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
